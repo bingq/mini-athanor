@@ -1,0 +1,62 @@
+{
+  "protocol": "v1",
+  "overall": {
+    "n": 800,
+    "accuracy": 0.5975,
+    "ci95": [
+      0.56375,
+      0.63375
+    ],
+    "truncation_rate": 0.005,
+    "repetition_rate": 0.00375,
+    "invalid_format_rate": 0.0,
+    "mean_new_tokens": 107.33375,
+    "step_verdicts": {
+      "faithful": 299,
+      "assembly_error": 1
+    },
+    "right_answer_and_steps": 0.37375
+  },
+  "by_source": {
+    "gsm8k": {
+      "n": 500,
+      "accuracy": 0.358,
+      "ci95": [
+        0.316,
+        0.398
+      ],
+      "truncation_rate": 0.008,
+      "repetition_rate": 0.006,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 95.146
+    },
+    "synthetic": {
+      "n": 300,
+      "accuracy": 0.9966666666666667,
+      "ci95": [
+        0.9866666666666667,
+        1.0
+      ],
+      "truncation_rate": 0.0,
+      "repetition_rate": 0.0,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 127.64666666666666,
+      "step_verdicts": {
+        "faithful": 299,
+        "assembly_error": 1
+      },
+      "right_answer_and_steps": 0.9966666666666667
+    }
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "stop": "\n\nQuestion:",
+    "batch_size": 32
+  },
+  "eval_seconds": 313.4,
+  "checkpoint_adapter": "/Workspace/Users/<your-user>/mini-athanor/run-001/jobs/job-002/adapter",
+  "base": "/tmp/ma_model",
+  "revision": null,
+  "n_items": 800
+}

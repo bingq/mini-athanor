@@ -1,0 +1,16 @@
+## Diagnosis: GSM8K stuck at 0.35-0.37 across r1-r3
+Qwen2.5-0.5B base is reported at ~41% GSM8K few-shot, so our SFT models (≤0.37) may be *losing* reasoning ability
+by imitating the terse gold style. The base eval's 0.216 is mostly a format failure: it rambles into invented
+follow-up questions, so 79% of answers are truncated.
+
+## r4 = native-style self-distillation from base (queued 17:35)
+Few-shot (4 GSM8K-train exemplars in plain prose, "The answer is X.") sample K=8, T=0.7 from the base model on all
+train questions via vLLM, keep ≤4 distinct correct per question, end each with "\n#### X"; questions with no
+correct sample get the stripped gold. Train a fresh LoRA (same hyperparameters as r2) on these + 5000 synthetic rows.
+The question: does training on the model's own reasoning distribution beat imitating GSM8K gold?
+Also logs greedy few-shot train accuracy of base as a reference.
+## r4 result (eval-005): 0.651 (new best, clear gain)
+- gsm8k 0.442 (vs 0.368 r3; flips: 43 lost / 80 gained, a real effect); synthetic 1.000 (300/300 faithful).
+- Conclusion: training on the base model's own few-shot reasoning distribution beats imitating GSM8K gold
+  (+7 points on GSM8K). This is the main finding of the campaign so far.
+

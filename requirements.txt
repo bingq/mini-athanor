@@ -1,0 +1,12 @@
+# Matches the Databricks AI Runtime environment databricks_ai_v6 (same pins as mini-star).
+torch==2.11.0
+transformers==5.8.1
+peft==0.19.1
+accelerate==1.13.0
+datasets==4.8.5
+safetensors==0.8.0
+huggingface_hub==1.22.0
+PyYAML==6.0.3
+# dev
+pytest
+ruff

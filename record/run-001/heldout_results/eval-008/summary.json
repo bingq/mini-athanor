@@ -1,0 +1,62 @@
+{
+  "protocol": "v1",
+  "overall": {
+    "n": 1119,
+    "accuracy": 0.6005361930294906,
+    "ci95": [
+      0.5719392314566577,
+      0.6291331546023236
+    ],
+    "truncation_rate": 0.005361930294906166,
+    "repetition_rate": 0.002680965147453083,
+    "invalid_format_rate": 0.0,
+    "mean_new_tokens": 117.13762287756926,
+    "step_verdicts": {
+      "faithful": 299,
+      "assembly_error": 1
+    },
+    "right_answer_and_steps": 0.26720285969615726
+  },
+  "by_source": {
+    "gsm8k": {
+      "n": 819,
+      "accuracy": 0.4554334554334554,
+      "ci95": [
+        0.42124542124542125,
+        0.4884004884004884
+      ],
+      "truncation_rate": 0.007326007326007326,
+      "repetition_rate": 0.003663003663003663,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 113.15628815628816
+    },
+    "synthetic": {
+      "n": 300,
+      "accuracy": 0.9966666666666667,
+      "ci95": [
+        0.99,
+        1.0
+      ],
+      "truncation_rate": 0.0,
+      "repetition_rate": 0.0,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 128.00666666666666,
+      "step_verdicts": {
+        "faithful": 299,
+        "assembly_error": 1
+      },
+      "right_answer_and_steps": 0.9966666666666667
+    }
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "stop": "\n\nQuestion:",
+    "batch_size": 32
+  },
+  "eval_seconds": 515.7,
+  "checkpoint_adapter": "/Workspace/Users/<your-user>/mini-athanor/run-001/jobs/job-005/adapter",
+  "base": "/tmp/ma_model",
+  "revision": null,
+  "n_items": 1119
+}

@@ -1,0 +1,60 @@
+{
+  "protocol": "v1",
+  "overall": {
+    "n": 1119,
+    "accuracy": 0.23949955317247543,
+    "ci95": [
+      0.21447721179624665,
+      0.2645218945487042
+    ],
+    "truncation_rate": 0.7158176943699732,
+    "repetition_rate": 0.2940125111706881,
+    "invalid_format_rate": 0.0,
+    "mean_new_tokens": 400.66219839142093,
+    "step_verdicts": {
+      "unsupported_format": 300
+    },
+    "right_answer_and_steps": 0.0
+  },
+  "by_source": {
+    "gsm8k": {
+      "n": 819,
+      "accuracy": 0.21855921855921856,
+      "ci95": [
+        0.1916971916971917,
+        0.24664224664224665
+      ],
+      "truncation_rate": 0.8046398046398047,
+      "repetition_rate": 0.30158730158730157,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 447.052503052503
+    },
+    "synthetic": {
+      "n": 300,
+      "accuracy": 0.2966666666666667,
+      "ci95": [
+        0.24666666666666667,
+        0.35
+      ],
+      "truncation_rate": 0.47333333333333333,
+      "repetition_rate": 0.2733333333333333,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 274.01666666666665,
+      "step_verdicts": {
+        "unsupported_format": 300
+      },
+      "right_answer_and_steps": 0.0
+    }
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "stop": "\n\nQuestion:",
+    "batch_size": 32
+  },
+  "eval_seconds": 462.7,
+  "checkpoint_adapter": null,
+  "base": "/tmp/ma_model",
+  "revision": null,
+  "n_items": 1119
+}

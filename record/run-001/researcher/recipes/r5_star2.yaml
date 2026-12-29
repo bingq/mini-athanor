@@ -1,0 +1,23 @@
+experiment:
+  name: r5_star_round2
+model:
+  name: Qwen/Qwen2.5-0.5B
+seed: 0
+training:
+  method: sft
+  epochs: 2
+  max_steps: 3000
+  learning_rate: 0.0002
+  batch_size: 8
+  gradient_accumulation_steps: 2
+  max_seq_length: 512
+  warmup_steps: 30
+  schedule: cosine
+lora:
+  rank: 32
+  alpha: 64
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+data:
+  mix:
+    - dataset: synthetic_add_train_v1

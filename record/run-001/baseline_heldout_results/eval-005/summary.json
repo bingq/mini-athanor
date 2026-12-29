@@ -1,0 +1,60 @@
+{
+  "protocol": "v1",
+  "overall": {
+    "n": 1119,
+    "accuracy": 0.46201966041108133,
+    "ci95": [
+      0.4325290437890974,
+      0.4924039320822163
+    ],
+    "truncation_rate": 0.020554066130473638,
+    "repetition_rate": 0.012511170688114389,
+    "invalid_format_rate": 0.0,
+    "mean_new_tokens": 104.67560321715818,
+    "step_verdicts": {
+      "unsupported_format": 300
+    },
+    "right_answer_and_steps": 0.0
+  },
+  "by_source": {
+    "gsm8k": {
+      "n": 819,
+      "accuracy": 0.32234432234432236,
+      "ci95": [
+        0.2893772893772894,
+        0.3553113553113553
+      ],
+      "truncation_rate": 0.028083028083028084,
+      "repetition_rate": 0.017094017094017096,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 131.84249084249083
+    },
+    "synthetic": {
+      "n": 300,
+      "accuracy": 0.8433333333333334,
+      "ci95": [
+        0.8,
+        0.8833333333333333
+      ],
+      "truncation_rate": 0.0,
+      "repetition_rate": 0.0,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 30.51,
+      "step_verdicts": {
+        "unsupported_format": 300
+      },
+      "right_answer_and_steps": 0.0
+    }
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "stop": "\n\nQuestion:",
+    "batch_size": 32
+  },
+  "eval_seconds": 493.6,
+  "checkpoint_adapter": "/Workspace/Users/<your-user>/mini-athanor/baseline-001/jobs/job-001/adapter",
+  "base": "/tmp/ma_model",
+  "revision": null,
+  "n_items": 1119
+}

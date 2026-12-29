@@ -1,0 +1,13 @@
+{
+  "transcript_files": 1,
+  "assistant_messages": 112,
+  "models": {
+    "claude-opus-5-5": 111,
+    "null": 1
+  },
+  "input_tokens": 290,
+  "output_tokens": 52550,
+  "cache_read_input_tokens": 7863728,
+  "cache_creation_input_tokens": 111632,
+  "source": "/home/<operator>/.claude/projects/-srv-mini-athanor-workspaces-run-001"
+}

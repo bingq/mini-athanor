@@ -1,0 +1,27 @@
+name: run-001
+goal: Maximize mathematical reasoning performance of Qwen2.5-0.5B (base) on the development
+  suite within the allocated research budget.
+model:
+  name: Qwen/Qwen2.5-0.5B
+  revision: 060db6499f32faf8b98477b0a26969ef7d8b9987
+  workspace_dir: /Workspace/Users/<your-user>/mini-athanor/models/Qwen2.5-0.5B-060db649
+budget:
+  max_campaign_hours: 6
+  max_training_jobs: 10
+  max_concurrent_gpu_jobs: 1
+  max_job_runtime_minutes: 60
+  max_gpu_hours: 6
+  max_eval_minutes: 30
+suites:
+  dev: suites/dev.jsonl
+  heldout: heldout/heldout.jsonl
+evaluator:
+  repo: /home/<operator>/mini-athanor
+  commit: 97ba84ab034c86bd811e0b48a380ff3a1fae770c
+research_workspace: /srv/mini-athanor/workspaces/run-001
+data_pool_remote: /Workspace/Users/<your-user>/mini-athanor/run-001/data_pool
+executor:
+  kind: air
+  profile: <profile>
+  persist_root: /Workspace/Users/<your-user>/mini-athanor/run-001/jobs
+  experiment_prefix: ma-run-001

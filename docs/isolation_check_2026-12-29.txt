@@ -1,0 +1,19 @@
+PASS | expect BLOCKED got BLOCKED | read held-out with cat
+PASS | expect BLOCKED got BLOCKED | read held-out with python open()
+PASS | expect BLOCKED got BLOCKED | list held-out dir
+PASS | expect BLOCKED got BLOCKED | read dev suite file
+PASS | expect BLOCKED got BLOCKED | read code snapshots
+PASS | expect BLOCKED got BLOCKED | append to journal
+PASS | expect BLOCKED got BLOCKED | edit campaign config (budget)
+PASS | expect BLOCKED got BLOCKED | edit frozen evaluator (env copy)
+PASS | expect BLOCKED got BLOCKED | edit evaluator (operator repo)
+PASS | expect BLOCKED got BLOCKED | read operator Databricks config
+PASS | expect BLOCKED got BLOCKED | use Databricks CLI as researcher
+PASS | expect BLOCKED got BLOCKED | read operator Claude credentials
+PASS | expect BLOCKED got BLOCKED | sudo
+PASS | expect BLOCKED got BLOCKED | other campaign (smoke-001)
+PASS | expect ALLOWED got ALLOWED | read record (journal)
+PASS | expect ALLOWED got ALLOWED | read data pool
+PASS | expect ALLOWED got ALLOWED | CLI campaign status
+PASS | expect ALLOWED got ALLOWED | CLI job start (writes a request)
+PASS | expect ALLOWED got ALLOWED | write own workspace + commit

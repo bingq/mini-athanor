@@ -1,0 +1,22 @@
+# Default starter recipe (Baseline B). Values are a starting point, not research decisions.
+experiment:
+  name: sft_starter
+model:
+  name: Qwen/Qwen2.5-0.5B
+seed: 0
+training:
+  method: sft
+  epochs: 1
+  learning_rate: 0.0002
+  batch_size: 4
+  gradient_accumulation_steps: 4
+  max_seq_length: 1024
+  warmup_steps: 10
+lora:
+  rank: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj]
+data:
+  dataset: gsm8k_train_v1
+  max_samples: 5000

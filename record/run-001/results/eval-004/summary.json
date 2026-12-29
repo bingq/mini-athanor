@@ -1,0 +1,60 @@
+{
+  "protocol": "v1",
+  "overall": {
+    "n": 800,
+    "accuracy": 0.605,
+    "ci95": [
+      0.56875,
+      0.63875
+    ],
+    "truncation_rate": 0.00125,
+    "repetition_rate": 0.0,
+    "invalid_format_rate": 0.0,
+    "mean_new_tokens": 106.29125,
+    "step_verdicts": {
+      "faithful": 300
+    },
+    "right_answer_and_steps": 0.375
+  },
+  "by_source": {
+    "gsm8k": {
+      "n": 500,
+      "accuracy": 0.368,
+      "ci95": [
+        0.326,
+        0.41
+      ],
+      "truncation_rate": 0.002,
+      "repetition_rate": 0.0,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 93.478
+    },
+    "synthetic": {
+      "n": 300,
+      "accuracy": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "truncation_rate": 0.0,
+      "repetition_rate": 0.0,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 127.64666666666666,
+      "step_verdicts": {
+        "faithful": 300
+      },
+      "right_answer_and_steps": 1.0
+    }
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "stop": "\n\nQuestion:",
+    "batch_size": 32
+  },
+  "eval_seconds": 276.1,
+  "checkpoint_adapter": "/Workspace/Users/<your-user>/mini-athanor/run-001/jobs/job-003/adapter",
+  "base": "/tmp/ma_model",
+  "revision": null,
+  "n_items": 800
+}

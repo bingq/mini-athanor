@@ -1,0 +1,5 @@
+max_campaign_hours: 6
+max_training_jobs: 10
+max_job_runtime_minutes: 60
+max_gpu_hours: 6
+max_eval_minutes: 30

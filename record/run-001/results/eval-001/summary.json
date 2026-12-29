@@ -1,0 +1,60 @@
+{
+  "protocol": "v1",
+  "overall": {
+    "n": 800,
+    "accuracy": 0.26,
+    "ci95": [
+      0.23125,
+      0.2925
+    ],
+    "truncation_rate": 0.6775,
+    "repetition_rate": 0.31125,
+    "invalid_format_rate": 0.0,
+    "mean_new_tokens": 381.67625,
+    "step_verdicts": {
+      "unsupported_format": 300
+    },
+    "right_answer_and_steps": 0.0
+  },
+  "by_source": {
+    "gsm8k": {
+      "n": 500,
+      "accuracy": 0.216,
+      "ci95": [
+        0.182,
+        0.252
+      ],
+      "truncation_rate": 0.792,
+      "repetition_rate": 0.308,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 443.054
+    },
+    "synthetic": {
+      "n": 300,
+      "accuracy": 0.3333333333333333,
+      "ci95": [
+        0.28,
+        0.39
+      ],
+      "truncation_rate": 0.4866666666666667,
+      "repetition_rate": 0.31666666666666665,
+      "invalid_format_rate": 0.0,
+      "mean_new_tokens": 279.38,
+      "step_verdicts": {
+        "unsupported_format": 300
+      },
+      "right_answer_and_steps": 0.0
+    }
+  },
+  "decoding": {
+    "do_sample": false,
+    "max_new_tokens": 512,
+    "stop": "\n\nQuestion:",
+    "batch_size": 32
+  },
+  "eval_seconds": 338.6,
+  "checkpoint_adapter": null,
+  "base": "/tmp/ma_model",
+  "revision": null,
+  "n_items": 800
+}

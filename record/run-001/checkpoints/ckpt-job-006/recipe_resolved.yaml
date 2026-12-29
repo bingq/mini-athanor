@@ -1,0 +1,32 @@
+data:
+  mix:
+  - dataset: synthetic_add_train_v1
+  - path: /tmp/ma_out/samples.jsonl
+experiment:
+  name: r6_star_round3
+ignore_parent: true
+lora:
+  alpha: 64
+  dropout: 0.05
+  rank: 32
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+model:
+  name: Qwen/Qwen2.5-0.5B
+seed: 0
+training:
+  batch_size: 8
+  epochs: 2
+  gradient_accumulation_steps: 2
+  learning_rate: 0.0002
+  max_seq_length: 512
+  max_steps: 3000
+  method: sft
+  schedule: cosine
+  warmup_steps: 30

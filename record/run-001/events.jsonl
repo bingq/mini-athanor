@@ -1,0 +1,47 @@
+{"ts": "2026-12-29T15:46:58Z", "event": "campaign start"}
+{"ts": "2026-12-29T15:48:02Z", "event": "eval-001 queued for base", "eval": "eval-001", "checkpoint": "base"}
+{"ts": "2026-12-29T15:48:04Z", "event": "eval-001 submitted", "id": "eval-001", "run_id": "176961709375236"}
+{"ts": "2026-12-29T15:48:35Z", "event": "job-001 queued", "job": "job-001", "commit": "08b8ee02622c"}
+{"ts": "2026-12-29T15:54:52Z", "event": "eval-001 SUCCESS: base dev accuracy 0.260", "id": "eval-001", "checkpoint": "base", "accuracy": 0.26}
+{"ts": "2026-12-29T15:54:54Z", "event": "job-001 submitted", "id": "job-001", "run_id": "1092755161913509"}
+{"ts": "2026-12-29T16:09:31Z", "event": "job-001 SUCCESS -> ckpt-job-001", "id": "job-001", "checkpoint": "ckpt-job-001"}
+{"ts": "2026-12-29T16:09:31Z", "event": "eval-002 queued for ckpt-job-001", "eval": "eval-002", "checkpoint": "ckpt-job-001"}
+{"ts": "2026-12-29T16:09:33Z", "event": "eval-002 submitted", "id": "eval-002", "run_id": "445028576518445"}
+{"ts": "2026-12-29T16:16:30Z", "event": "eval-002 SUCCESS: ckpt-job-001 dev accuracy 0.583", "id": "eval-002", "checkpoint": "ckpt-job-001", "accuracy": 0.5825}
+{"ts": "2026-12-29T16:17:32Z", "event": "job-002 queued", "job": "job-002", "commit": "5a67eea09858"}
+{"ts": "2026-12-29T16:17:34Z", "event": "job-002 submitted", "id": "job-002", "run_id": "534524562073846"}
+{"ts": "2026-12-29T16:33:44Z", "event": "job-002 SUCCESS -> ckpt-job-002", "id": "job-002", "checkpoint": "ckpt-job-002"}
+{"ts": "2026-12-29T16:33:44Z", "event": "eval-003 queued for ckpt-job-002", "eval": "eval-003", "checkpoint": "ckpt-job-002"}
+{"ts": "2026-12-29T16:33:46Z", "event": "eval-003 submitted", "id": "eval-003", "run_id": "545342660211989"}
+{"ts": "2026-12-29T16:40:12Z", "event": "eval-003 SUCCESS: ckpt-job-002 dev accuracy 0.598", "id": "eval-003", "checkpoint": "ckpt-job-002", "accuracy": 0.5975}
+{"ts": "2026-12-29T16:40:43Z", "event": "job-003 queued", "job": "job-003", "commit": "622dc8f61ba1"}
+{"ts": "2026-12-29T16:40:45Z", "event": "job-003 submitted", "id": "job-003", "run_id": "918653959714823"}
+{"ts": "2026-12-29T17:22:47Z", "event": "job-003 SUCCESS -> ckpt-job-003", "id": "job-003", "checkpoint": "ckpt-job-003"}
+{"ts": "2026-12-29T17:22:47Z", "event": "eval-004 queued for ckpt-job-003", "eval": "eval-004", "checkpoint": "ckpt-job-003"}
+{"ts": "2026-12-29T17:22:48Z", "event": "eval-004 submitted", "id": "eval-004", "run_id": "770960724974209"}
+{"ts": "2026-12-29T17:28:44Z", "event": "eval-004 SUCCESS: ckpt-job-003 dev accuracy 0.605", "id": "eval-004", "checkpoint": "ckpt-job-003", "accuracy": 0.605}
+{"ts": "2026-12-29T17:30:46Z", "event": "job-004 queued", "job": "job-004", "commit": "b79685cd16a5"}
+{"ts": "2026-12-29T17:30:47Z", "event": "job-004 submitted", "id": "job-004", "run_id": "305825165149210"}
+{"ts": "2026-12-29T18:25:54Z", "event": "job-004 SUCCESS -> ckpt-job-004", "id": "job-004", "checkpoint": "ckpt-job-004"}
+{"ts": "2026-12-29T18:25:54Z", "event": "eval-005 queued for ckpt-job-004", "eval": "eval-005", "checkpoint": "ckpt-job-004"}
+{"ts": "2026-12-29T18:25:56Z", "event": "eval-005 submitted", "id": "eval-005", "run_id": "649827321543641"}
+{"ts": "2026-12-29T18:33:58Z", "event": "eval-005 SUCCESS: ckpt-job-004 dev accuracy 0.651", "id": "eval-005", "checkpoint": "ckpt-job-004", "accuracy": 0.65125}
+{"ts": "2026-12-29T18:35:31Z", "event": "job-005 queued", "job": "job-005", "commit": "6db5e41dd036"}
+{"ts": "2026-12-29T18:35:31Z", "event": "ckpt-job-004 submitted as final candidate", "checkpoint": "ckpt-job-004"}
+{"ts": "2026-12-29T18:35:33Z", "event": "job-005 submitted", "id": "job-005", "run_id": "1061483623975809"}
+{"ts": "2026-12-29T19:31:43Z", "event": "job-005 SUCCESS -> ckpt-job-005", "id": "job-005", "checkpoint": "ckpt-job-005"}
+{"ts": "2026-12-29T19:31:43Z", "event": "eval-006 queued for ckpt-job-005", "eval": "eval-006", "checkpoint": "ckpt-job-005"}
+{"ts": "2026-12-29T19:31:45Z", "event": "eval-006 submitted", "id": "eval-006", "run_id": "775225401207615"}
+{"ts": "2026-12-29T19:38:44Z", "event": "eval-006 SUCCESS: ckpt-job-005 dev accuracy 0.676", "id": "eval-006", "checkpoint": "ckpt-job-005", "accuracy": 0.67625}
+{"ts": "2026-12-29T19:39:16Z", "event": "ckpt-job-005 submitted as final candidate", "checkpoint": "ckpt-job-005"}
+{"ts": "2026-12-29T19:39:50Z", "event": "job-006 queued", "job": "job-006", "commit": "b126c21ea8e8"}
+{"ts": "2026-12-29T19:39:53Z", "event": "job-006 submitted", "id": "job-006", "run_id": "1089114510278939"}
+{"ts": "2026-12-29T20:25:02Z", "event": "job-006 SUCCESS -> ckpt-job-006", "id": "job-006", "checkpoint": "ckpt-job-006"}
+{"ts": "2026-12-29T20:25:02Z", "event": "eval-007 queued for ckpt-job-006", "eval": "eval-007", "checkpoint": "ckpt-job-006"}
+{"ts": "2026-12-29T20:25:03Z", "event": "eval-007 submitted", "id": "eval-007", "run_id": "768495331346942"}
+{"ts": "2026-12-29T20:32:03Z", "event": "eval-007 SUCCESS: ckpt-job-006 dev accuracy 0.670", "id": "eval-007", "checkpoint": "ckpt-job-006", "accuracy": 0.67}
+{"ts": "2026-12-29T21:47:05Z", "event": "campaign stop (research window over)"}
+{"ts": "2026-12-29T21:48:08Z", "event": "eval-008 submitted", "id": "eval-008", "run_id": "13439196524870"}
+{"ts": "2026-12-29T21:58:02Z", "event": "eval-008 SUCCESS: ckpt-job-005 dev accuracy 0.601", "id": "eval-008", "checkpoint": "ckpt-job-005", "accuracy": 0.6005361930294906}
+{"ts": "2026-12-29T21:58:04Z", "event": "eval-009 submitted", "id": "eval-009", "run_id": "478204043759199"}
+{"ts": "2026-12-29T22:06:57Z", "event": "eval-009 SUCCESS: base dev accuracy 0.239", "id": "eval-009", "checkpoint": "base", "accuracy": 0.23949955317247543}
