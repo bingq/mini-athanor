@@ -159,14 +159,24 @@ for i, (name, s) in enumerate(held.items()):
         s["by_source"]["gsm8k"]["accuracy"],
         s["by_source"]["synthetic"]["accuracy"],
     ]
+    cis = [
+        s["overall"]["ci95"],
+        s["by_source"]["gsm8k"]["ci95"],
+        s["by_source"]["synthetic"]["ci95"],
+    ]
     xs = [g + (i - 1) * w for g in range(3)]
     ax.bar(
         xs, vals, width=w, color=[S3, S4, S1][i], edgecolor=SURF, linewidth=2, label=name, zorder=3
     )
-    for xx, v in zip(xs, vals, strict=True):
+    err = [
+        [v - c[0] for v, c in zip(vals, cis, strict=True)],
+        [c[1] - v for v, c in zip(vals, cis, strict=True)],
+    ]
+    ax.errorbar(xs, vals, yerr=err, fmt="none", ecolor=INK, elinewidth=1, capsize=3, zorder=4)
+    for xx, v, c in zip(xs, vals, cis, strict=True):
         ax.annotate(
             f"{v:.3f}",
-            (xx, v),
+            (xx, c[1]),
             xytext=(0, 3),
             textcoords="offset points",
             ha="center",
@@ -181,7 +191,10 @@ ax.set_axisbelow(True)
 for s_ in ("top", "right", "left"):
     ax.spines[s_].set_visible(False)
 ax.set_title(
-    "Sealed held-out suite, scored once after the campaign", loc="left", color=INK, fontsize=10.5
+    "Sealed held-out suite, scored once after the campaign (bars: 95% bootstrap CI)",
+    loc="left",
+    color=INK,
+    fontsize=10.5,
 )
 ax.legend(loc="upper left", frameon=False, fontsize=8.5)
 fig.tight_layout()

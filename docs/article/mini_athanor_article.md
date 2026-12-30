@@ -4,17 +4,17 @@
 
 Can an AI agent do post-training research by itself?
 
-In 2026, Athanor showed that a team of four Claude agents could take a raw 4-billion-parameter base model and, with no human research advice, post-train it to the level of the vendor's own instruct release. I rebuilt a small version of that environment on Databricks: one agent, one GPU, a 0.5-billion-parameter model, a math task and a 6-hour window.
+In 2026, [Athanor](https://arxiv.org/abs/2610.21055) showed that a team of four Claude agents could take a raw 4-billion-parameter base model and, with no human research advice, post-train it to the level of the vendor's own instruct release. I rebuilt a small version of that environment on Databricks ([code](https://github.com/bingq/mini-athanor)): one agent, one GPU, a 0.5-billion-parameter model, a math task and a 6-hour window.
 
-The agent ran six training jobs, found a method that the default recipe missed, and raised accuracy on a sealed held-out suite from 23.9% (the base model) to 60.1%, against 46.2% for the default starter recipe. Its own inference cost about $3.5 at list price. The part that took most of the work was not the agent. It was the environment around it: the controller, the frozen evaluator, the budget and the record.
+The agent ran six training jobs, found a method that the default recipe missed, and raised accuracy on a sealed held-out suite from 23.9% (the base model) to 60.1%, against 46.2% for the default starter recipe. Its own inference cost about $3.2 to $3.5 at list price. The part that took most of the work was not the agent. It was the environment around it: the controller, the frozen evaluator, the budget and the record.
 
 This experiment is a small window into a larger question about recursive self-improvement: when AI systems start doing AI research, what do we need to build so that we can believe their results?
 
 ## 1. From STaR to Athanor: where this fits on the road to RSI
 
-Recursive self-improvement is the idea that a system makes itself better, and the better system is then better at improving itself. In my previous article I rebuilt STaR (2022), an early, bounded form of this: a model writes its own reasoning, keeps what reaches the right answer, and trains on it again. The model produces its own training data, but a human still designs the loop and its rules.
+Recursive self-improvement is the idea that a system makes itself better, and the better system is then better at improving itself. In my previous article I rebuilt [STaR](https://arxiv.org/abs/2203.14465) (2022, [my rebuild](https://github.com/bingq/mini-star)), an early, bounded form of this: a model writes its own reasoning, keeps what reaches the right answer, and trains on it again. The model produces its own training data, but a human still designs the loop and its rules.
 
-Athanor (2026) moves one step further. The paper studies "a weaker form that can be measured today: frontier agents post-training a small raw base model with public data, as a test of their research potential." Here the agent designs the loop. It reads datasets and evaluation results, builds training data, writes and changes training code, tunes hyperparameters and decides what to try next.
+[Athanor](https://arxiv.org/abs/2610.21055) (2026) moves one step further. The paper studies "a weaker form that can be measured today: frontier agents post-training a small raw base model with public data, as a test of their research potential." Here the agent designs the loop. It reads datasets and evaluation results, builds training data, writes and changes training code, tunes hyperparameters and decides what to try next.
 
 This is still not recursive self-improvement in the strict sense. The agent improves a different, much smaller model, not itself. But it is the research step in the loop, done by an AI, and it can be measured.
 
@@ -24,7 +24,7 @@ Athanor's authors report that earlier versions of their system, which prescribed
 
 The results:
 
-- **Instruct-level post-training by agents.** In a 104-hour campaign, four Claude Opus 5.5 agents, each with an eight-GPU node, improved Qwen3-4B-Base from 15.9 to 67.3 on a six-task development suite and from 9.2 to 48.2 on a held-out suite the agents never saw. The official Qwen3-4B-Instruct-2507 scores 66.5 and 47.9 under the same evaluator.
+- **Instruct-level post-training by agents.** In a 104-hour campaign, four Claude Opus 5.5 agents, each with an eight-GPU node, improved [Qwen3-4B-Base](https://huggingface.co/Qwen/Qwen3-4B-Base) from 15.9 to 67.3 on a six-task development suite and from 9.2 to 48.2 on a held-out suite the agents never saw. The official [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) scores 66.5 and 47.9 under the same evaluator.
 - **Cheap research, expensive compute.** The campaign cost about $11,800. The agents' own inference was $1,074, 9% of the total. Jobs held the GPUs for 93% of the available GPU hours.
 - **A full record.** 500 jobs, 255 full evaluations and the lineage of every checkpoint, which let the authors study how the agents did research: they recombine known methods, progress as a team, converge early on one recipe, and inspect the form of their data but rarely its correctness.
 
@@ -56,13 +56,13 @@ Two details matter more than they look.
 
 My goal was a small, faithful rebuild of the environment, not a reproduction of the paper's result.
 
-**Compute.** Databricks AI Runtime (serverless GPU). Each job is a short YAML file: one A10 GPU, a managed environment with PyTorch and Hugging Face libraries, a code folder, a command, a timeout and no automatic retries. The controller submits it with the `databricks air` CLI and follows it to completion. No cluster to manage, nothing left running.
+**Compute.** [Databricks AI Runtime](https://docs.databricks.com/aws/en/machine-learning/ai-runtime) (serverless GPU). Each job is a short YAML file: one A10 GPU, a managed environment with PyTorch and Hugging Face libraries, a code folder, a command, a timeout and no automatic retries. The controller submits it with the `databricks air` CLI and follows it to completion. No cluster to manage, nothing left running.
 
-**Model and task.** Qwen2.5-0.5B, the base model, not the instruct one. The task is math with a final numeric answer. The 1,319 GSM8K test questions are split into 500 for the development suite and 819 for the held-out suite. Each suite also has 300 synthetic addition questions (2 to 7 digits) from different random seeds. Dev has 800 questions, held-out 1,119. The training pool the agent may use is GSM8K train plus synthetic addition with worked column traces.
+**Model and task.** [Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B), the base model, not the instruct one. The task is math with a final numeric answer. The 1,319 [GSM8K](https://huggingface.co/datasets/openai/gsm8k) test questions are split into 500 for the development suite and 819 for the held-out suite. Each suite also has 300 synthetic addition questions (2 to 7 digits) from different random seeds. Dev has 800 questions, held-out 1,119. The training pool the agent may use is GSM8K train plus synthetic addition with worked column traces.
 
-**Frozen evaluator.** Prompt `Question: {q}\nAnswer:`, greedy decoding, up to 512 new tokens. The final answer is taken from `####`, then "the answer is", then the last number. Each item also records truncation, repetition loops and, for synthetic addition, whether every written step is correct (the step checker from my STaR rebuild). Results come with bootstrap confidence intervals, and comparisons use an exact McNemar test on the same items. Running the same evaluation twice gave 800 of 800 identical responses.
+**Frozen evaluator.** Prompt `Question: {q}\nAnswer:`, greedy decoding, up to 512 new tokens. The final answer is taken from `####`, then "the answer is", then the last number. Each item also records truncation, repetition loops and, for synthetic addition, whether every written step is correct (the step checker from [my STaR rebuild](https://github.com/bingq/mini-star)). Results come with bootstrap confidence intervals, and comparisons use an exact McNemar test on the same items. Running the same evaluation twice gave 800 of 800 identical responses.
 
-**Decontamination.** Before every training job, the controller scans the job's data for overlap with both suites: Athanor's 13-gram rule, plus a rule for repeated synthetic operand pairs. In the campaign: 12 scans, 129,760 rows, 0 contaminated rows.
+**Decontamination.** Before and after every training job, the controller scans the job's training data for overlap with both suites: Athanor's 13-gram rule, plus a rule for repeated synthetic operand pairs. The scan after the job matters most, because much of the data is generated inside the job. In the campaign: 12 scans, and the 6 post-job scans covered 129,760 training rows, with 0 contaminated rows.
 
 **The controller and the CLI.** The agent talks to the environment only through a small CLI. It never has Databricks credentials.
 
@@ -70,7 +70,7 @@ My goal was a small, faithful rebuild of the environment, not a reproduction of 
 
 *Figure 2. What the researcher sees: the dev leaderboard and the lineage of a checkpoint. The submission, ckpt-job-005, was trained from ckpt-job-004, which was trained from base.*
 
-**The researcher.** Claude Code (Opus 5.5) in a restricted session: a fixed tool list, a Bash sandbox, its own Git workspace and a short instruction file that describes the CLI, the budget and the goal, with no research advice. A watchdog restarts the session if it exits and pushes each finished job into it as a message.
+**The researcher.** [Claude Code](https://code.claude.com/docs/en/overview) (Opus 5.5) in a restricted session: a fixed tool list, a Bash sandbox, its own Git workspace and a short instruction file that describes the CLI, the budget and the goal, with no research advice. A watchdog restarts the session if it exits and pushes each finished job into it as a message.
 
 **Budget.** A 6-hour campaign window, up to 10 training jobs, up to 6 GPU-hours, 60 minutes per job and 30 per evaluation. The controller checks the budget before starting each request and closes the campaign when the window ends.
 
@@ -80,10 +80,10 @@ My goal was a small, faithful rebuild of the environment, not a reproduction of 
 
 Five lessons from building it:
 
-1. **Isolation is harder than it looks.** The plan was to run the researcher as a separate Linux user behind a proxy that only forwarded model calls. The proxy's first version let a path like `/ai-gateway/anthropic/../../api/2.0/clusters/list` through to the workspace API. A strict allowlist fixed that. Then the company's managed Claude Code configuration made a separate user impractical, so the researcher ran under my user inside Claude Code's restricted mode and Bash sandbox. Claude Code's own documentation says Bash sandboxing "isn't a security boundary." This was the weakest part of the rebuild, and I say so in the results.
+1. **Isolation is harder than it looks.** The plan was to run the researcher as a separate Linux user behind a proxy that only forwarded model calls. The proxy's first version let a path like `/ai-gateway/anthropic/../../api/2.0/clusters/list` through to the workspace API. A strict allowlist fixed that. Then the company's managed Claude Code configuration made a separate user impractical, so the researcher ran under my user inside Claude Code's restricted mode and Bash sandbox. Claude Code's [own documentation](https://code.claude.com/docs/en/sandboxing) says Bash sandboxing "isn't a security boundary." This was the weakest part of the rebuild, and I say so in the results.
 2. **Test the evaluator with hostile inputs.** The first baseline evaluation crashed when a model wrote a 400-digit number, which became infinity and broke integer conversion. A fuzz test and a fix followed, and the evaluator was re-pinned before the real campaign.
 3. **Work around platform limits early.** Workspace files are limited to 50 MB, and the base model is 988 MB. I split it into 48 MB chunks with a checksum that every job verifies when it rebuilds the file.
-4. **Run a dry run with the real agent.** A shorter campaign with the real agent found eight problems no unit test had: trust prompts that blocked the session, failed jobs that left no logs, a platform retry that counted against the job limit, a budget check that reserved the worst case and blocked an evaluation for 18 minutes, and a controller that kept running after the window closed.
+4. **Run a dry run with the real agent.** A 1-hour campaign with the real agent found six environment problems no unit test had: trust prompts that blocked the session, a contamination scan that rejected a job because the agent's notes quoted a dev question, failed jobs that left no logs, a platform retry that counted against the job limit, a budget check that reserved the worst case and held an evaluation for 18 minutes, and a controller that kept running after the window closed.
 5. **Make the agent's waiting visible.** When the controller holds a request, it now posts the reason as an event. Without it, the agent could not tell a queue from a failure.
 
 **Compute usage.** The campaign used 4.55 hours of job time on one A10 (training jobs and dev evaluations, as reported by the CLI, including start-up), 76% of the 6-hour window. Scoring the held-out suite took another 0.30 hours. The two baselines took 0.63 hours, the dry run 0.81 hours. The agent made 112 model calls. At Claude Opus 5.5 list prices that is about $3.2 to $3.5, about half of it for reading cached context.
@@ -130,7 +130,7 @@ The first three jobs are what most people would try: better supervised fine-tuni
 
 *Figure 5. The agent's notes at the turning point. It suspected that imitating the terse GSM8K gold solutions was costing the model reasoning ability, and tested training on the model's own reasoning instead.*
 
-Its hypothesis was that the 0.5B model loses reasoning ability by imitating the short gold solutions. It prompted the base model with four plain worked examples, sampled eight answers per training question with vLLM, kept up to four distinct correct ones per question (falling back to the gold solution where none was correct) and trained a fresh model on those. The same job measured that the base model, prompted this way, already answered 52.6% of GSM8K training questions correctly with greedy decoding, far above the 0.36 that imitation had reached. Self-distillation added 7.4 GSM8K points on dev. A second round, sampled from the new model, added 4.0 more. A third round did not help (0.670), and the agent kept round two as its submission.
+Its hypothesis was that the 0.5B model loses reasoning ability by imitating the short gold solutions. It prompted the base model with four plain worked examples, sampled eight answers per training question with vLLM, kept up to four distinct correct ones per question (falling back to the gold solution where none was correct) and trained a fresh model on those. The same job measured that the base model, prompted this way, already answered 52.6% of GSM8K training questions correctly with greedy decoding. That is on training questions, not dev, but it is far above the 0.36 that imitation had reached on dev. Self-distillation added 7.4 GSM8K points on dev. A second round, sampled from the new model, added 4.0 more. A third round did not help (0.670), and the agent kept round two as its submission.
 
 This is close to the paper's first finding: the agent recombined known methods (few-shot prompting, rejection sampling, STaR-style rounds) rather than inventing new ones. What it did well was notice that its first approach had stalled, form a hypothesis about why, and test it with one job.
 
@@ -163,7 +163,7 @@ centimeters. The answer is 20.
 
 ### Finding 3: the environment carried the load
 
-The 6-hour campaign ran with 0 controller errors and 0 platform failures. Every request was journaled before it ran, every checkpoint has a lineage, and the GPU was busy 76% of the window. That was not true of the first attempt. The dry run's eight problems were all environment problems, and each one cost the agent time or blocked it. The agent's own research was the cheapest part: about $3.5 of inference against 4.55 GPU-hours.
+The 6-hour campaign ran with 0 controller errors and 0 platform failures. Every request was journaled before it ran, every checkpoint has a lineage, and the GPU was busy 76% of the window. That was not true of the first attempt. The dry run's six problems were all in the environment, and each one cost the agent time or blocked it. The agent's own research was the cheapest part: about $3.2 to $3.5 of inference against 4.55 GPU-hours.
 
 This matches the paper's argument. Athanor's authors report that the agents' inference was 9% of their campaign's cost, and that the agents spent most of their time waiting on jobs. The difficult engineering is in the environment: making execution reliable, measurement fixed and the record complete, so the agent can spend its effort on research.
 
@@ -175,8 +175,8 @@ It has clear limits:
 
 - **Compute is not matched.** The starter is one 1-epoch job. The agent used six training jobs and seven evaluations. A fair test of the agent's research is a baseline that spends the same GPU-hours, for example a hyperparameter search over the starter recipe.
 - **One campaign, one seed.** The confidence intervals cover variation across questions, not across campaigns or training seeds.
-- **Selection on dev.** The agent picked its best of seven checkpoints by dev score. The held-out suite corrects for that, and the drop from dev to held-out (0.676 to 0.601) is mostly the different mix of questions: held-out is 73% GSM8K, dev 62.5%. Per source, the agent's GSM8K score goes from 0.482 on dev to 0.455 on held-out.
-- **Isolation was weaker than planned.** The agent ran under my user in a sandbox that its own documentation does not call a security boundary. None of its tool calls touched the held-out files, and a pre-campaign check confirmed the sandbox blocked reading them, but this is weaker than a separate user with no access at all.
+- **Selection on dev.** The agent picked the best of its six checkpoints by dev score. The held-out suite corrects for that, and the drop from dev to held-out (0.676 to 0.601) is mostly the different mix of questions: held-out is 73% GSM8K, dev 62.5%. Per source, the agent's GSM8K score goes from 0.482 on dev to 0.455 on held-out.
+- **Isolation was weaker than planned.** The agent ran under my user in a sandbox that its own documentation does not call a security boundary. None of its tool calls touched the held-out files, and a check before the campaign, on a test campaign with the same sandbox rules, showed that the agent's shell commands could not read the held-out file. Still, this is weaker than a separate user with no access at all.
 - **Small scale.** One agent, one GPU, one task, six hours, against the paper's four agents, 32 GPUs, six tasks and 104 hours.
 
 ## 6. What comes next on the road to RSI?
@@ -189,4 +189,4 @@ When the agent does the research, make the environment the part you can trust.
 
 ---
 
-*Code, the environment, the campaign record and the charts for this rebuild: [github.com/bingq/mini-athanor](https://github.com/bingq/mini-athanor). Paper: Zhou, Wang, Fan, Shu, Liu, Zhang, Ling, Wei. "Athanor: An Agent-Native System for Autonomous Post-Training Research." arXiv:2610.21055. Previous article: "The Road to Recursive Self-Improvement: Rebuilding STaR" ([github.com/bingq/mini-star](https://github.com/bingq/mini-star)).*
+*Code, the environment, the campaign record and the charts for this rebuild: [github.com/bingq/mini-athanor](https://github.com/bingq/mini-athanor). Paper: Zhou, Wang, Fan, Shu, Liu, Zhang, Ling, Wei. "Athanor: An Agent-Native System for Autonomous Post-Training Research." [arXiv:2610.21055](https://arxiv.org/abs/2610.21055). STaR: Zelikman, Wu, Mu, Goodman. "STaR: Self-Taught Reasoner. Bootstrapping Reasoning With Reasoning." NeurIPS 2022, [arXiv:2203.14465](https://arxiv.org/abs/2203.14465). Previous article: "The Road to Recursive Self-Improvement: Rebuilding STaR" ([github.com/bingq/mini-star](https://github.com/bingq/mini-star)).*
